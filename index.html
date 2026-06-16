@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Node Map Kirana Sport Center</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="map-shell" aria-label="Peta node dan jarak">
+        <div class="toolbar">
+          <h1>Peta Node Kirana Sport Center</h1>
+          <span class="badge">Jarak perkiraan visual</span>
+        </div>
+
+        <div class="map-frame">
+          <div class="map-title">Denah Lokasi</div>
+          <div class="compass" aria-hidden="true">
+            <span>U</span>
+            <i></i>
+          </div>
+          <svg
+            viewBox="0 0 1000 560"
+            role="img"
+            aria-label="Node dan jarak antar node"
+          >
+            <g id="edges"></g>
+            <g id="distanceLabels"></g>
+            <g id="nodes"></g>
+          </svg>
+        </div>
+
+        <div class="legend" aria-label="Legenda">
+          <span class="legend-item"
+            ><i class="swatch"></i>Jalur antar node</span
+          >
+          <span class="legend-item"><i class="swatch route"></i>Rute A*</span>
+          <span class="legend-item"><i class="dot"></i>Node</span>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <p class="muted">
+          Titik node dan jarak dibuat dari pembacaan visual gambar, jadi bisa
+          dipakai sebagai acuan kasar untuk diagram rute.
+        </p>
+
+        <div class="summary">
+          <div class="metric">
+            <span>Total jarak rute</span>
+            <strong id="totalDistance">-</strong>
+          </div>
+          <div class="metric">
+            <span>Total biaya rute</span>
+            <strong id="totalCost">-</strong>
+          </div>
+          <div class="metric">
+            <span>Total waktu perjalanan</span>
+            <strong id="totalTime">-</strong>
+          </div>
+        </div>
+
+        <p class="muted" id="routeStatus">
+          Rute dihitung otomatis berdasarkan ranking biaya.
+        </p>
+
+        <h2>Pilih Rute</h2>
+        <div class="route-picker">
+          <label>
+            <span>Dari node</span>
+            <select id="startNode"></select>
+          </label>
+          <label>
+            <span>Tujuan node</span>
+            <select id="goalNode"></select>
+          </label>
+        </div>
+
+        <h2>Kecepatan Kendaraan</h2>
+        <label class="penalty-field">
+          <span>Kecepatan kendaraan (km/jam)</span>
+          <input id="vehicleSpeed" type="number" min="5" max="120" value="40" />
+        </label>
+
+        <h2>Ranking Rute</h2>
+        <ol class="route-options" id="routeOptions"></ol>
+
+        <h2>Detail Rute Dipilih</h2>
+        <ul class="route-list" id="routeList"></ul>
+
+        <h2>Semua Ruas</h2>
+        <ul class="edge-list" id="edgeList"></ul>
+      </aside>
+    </main>
+
+    <script src="model.js"></script>
+    <script src="view.js"></script>
+    <script src="controller.js"></script>
+  </body>
+</html>
